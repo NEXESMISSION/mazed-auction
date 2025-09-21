@@ -1,0 +1,27 @@
+<!-- index.html (NEW VERSION) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auctions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Live Auctions</h1>
+        <div class="nav-links">
+            <a href="profile.html">My Profile</a>
+            <button id="logout-button" class="link-button">Logout</button>
+        </div>
+    </div>
+
+    <div id="auction-list-user">
+        <p>Loading auctions...</p>
+        <!-- The list of auctions will be dynamically inserted here by app.js -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

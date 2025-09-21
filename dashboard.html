@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <button id="logout-button" class="admin-logout">Logout</button>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+        <button class="tab-btn active" data-tab="users">User Management</button>
+        <button class="tab-btn" data-tab="auctions">Auction Management</button>
+    </div>
+
+    <!-- User Management Tab Content -->
+    <div id="users-tab" class="tab-content active">
+        <div class="dashboard-section">
+            <h2>All Users</h2>
+            <div id="user-list-container"><p>Loading user list...</p></div>
+        </div>
+    </div>
+
+    <!-- Auction Management Tab Content -->
+    <div id="auctions-tab" class="tab-content">
+        <div class="dashboard-section">
+            <h2>Create New Auction</h2>
+            <form id="create-auction-form">
+                <label for="auction-title">Auction Title:</label>
+                <input type="text" id="auction-title" required>
+
+                <label for="auction-image-url">Image URL:</label>
+                <input type="url" id="auction-image-url" placeholder="https://example.com/image.png">
+
+                <label for="start-price">Starting Price (TND):</label>
+                <input type="number" id="start-price" step="0.01" required>
+
+                <label for="min-increment">Minimum Bid Increment (TND):</label>
+                <input type="number" id="min-increment" value="50" step="1" required>
+                
+                <label for="start-time">Start Time:</label>
+                <input type="datetime-local" id="start-time" required>
+
+                <label for="duration">Duration (in minutes):</label>
+                <input type="number" id="duration" placeholder="e.g., 60" required>
+
+                <label for="user-access">Grant Access (User IDs, comma-separated):</label>
+                <input type="text" id="user-access" placeholder="e.g., 1001, 1002, 1005">
+                
+                <button type="submit">Create Auction</button>
+            </form>
+        </div>
+        <div class="dashboard-section" style="margin-top: 20px;">
+            <h2>Existing Auctions</h2>
+            <div id="auction-list-container"><p>Loading auctions...</p></div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal (keep this as is) -->
+    <div id="edit-user-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Edit User</h2>
+            <form id="edit-user-form">
+                <!-- Hidden input to store the user's ID -->
+                <input type="hidden" id="edit-user-id">
+                
+                <label for="edit-full-name">Full Name:</label>
+                <input type="text" id="edit-full-name" required>
+                
+                <label for="edit-phone">Phone:</label>
+                <input type="text" id="edit-phone" required>
+                
+                <label for="edit-age">Age:</label>
+                <input type="number" id="edit-age" required>
+                
+                <label for="edit-virtual-funds">Virtual Funds:</label>
+                <input type="number" id="edit-virtual-funds" step="0.01" required>
+                
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- NEW: Edit Auction Modal -->
+    <div id="edit-auction-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Edit Auction</h2>
+            <form id="edit-auction-form">
+                <input type="hidden" id="edit-auction-id">
+                <label for="edit-auction-title">Auction Title:</label>
+                <input type="text" id="edit-auction-title" required>
+
+                <label for="edit-auction-image">Image URL:</label>
+                <input type="url" id="edit-auction-image" placeholder="https://example.com/image.png">
+
+                <label for="edit-start-price">Starting Price (TND):</label>
+                <input type="number" id="edit-start-price" step="0.01" required>
+
+                <label for="edit-min-increment">Minimum Bid Increment (TND):</label>
+                <input type="number" id="edit-min-increment" step="1" required>
+
+                <!-- NEW FIELDS ADDED HERE -->
+                <label for="edit-start-time">Start Time:</label>
+                <input type="datetime-local" id="edit-start-time" required>
+
+                <label for="edit-duration">Duration (in minutes):</label>
+                <input type="number" id="edit-duration" required>
+
+                <button type="submit">Save Auction Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- NEW: Manage Access Modal -->
+    <div id="manage-access-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Manage Access for <span id="access-auction-title"></span></h2>
+            <input type="hidden" id="access-auction-id">
+            
+            <div class="access-section">
+                <h3>Users with Access</h3>
+                <div id="users-with-access-list">Loading...</div>
+            </div>
+            
+            <div class="access-section">
+                <h3>Grant Access to New Users</h3>
+                <form id="grant-access-form">
+                    <label for="grant-user-ids">User IDs (comma-separated):</label>
+                    <input type="text" id="grant-user-ids" placeholder="e.g., 1001, 1003">
+                    <button type="submit">Grant Access</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+/* Basic styling for the Auction App */
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#logout-button {
+    max-width: 200px;
+    margin: 20px auto;
+    display: block;
+}
+
+/* Loading spinner */
+.loading-spinner {
+    display: none;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.loading-spinner.visible {
+    display: block;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 4px solid #3498db;
+    width: 20px;
+    height: 20px;
+    margin: 0 auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Profile page styling */
+.profile-info {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+.profile-info p {
+    margin: 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.profile-info p:last-child {
+    border-bottom: none;
+}
+
+.profile-info p strong {
+    display: inline-block;
+    width: 120px;
+    color: #2c3e50;
+}
+
+/* Styling for error message in profile */
+.profile-info p:only-child {
+    text-align: center;
+    color: #e74c3c;
+    padding: 15px;
+    background-color: #fadbd8;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+/* Admin Dashboard Specific Styles */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.admin-logout {
+    width: auto;
+    padding: 8px 15px;
+    background-color: #e74c3c;
+}
+.admin-logout:hover {
+    background-color: #c0392b;
+}
+
+.dashboard-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#user-list-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#user-list-container th, #user-list-container td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+#user-list-container th {
+    background-color: #f2f2f2;
+}
+
+/* Modal Styling */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); /* Dim background */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#edit-user-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Edit Button Styling */
+.edit-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Manage Access Modal Styling */
+.access-section {
+    margin-bottom: 20px;
+}
+#users-with-access-list ul {
+    list-style-type: none;
+    padding: 0;
+}
+#users-with-access-list li {
+    background-color: #f2f2f2;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+/* General Action Button Styling */
+.action-btn {
+    background-color: #95a5a6;
+    margin-right: 5px;
+}
+.action-btn:hover {
+    background-color: #7f8c8d;
+}
+
+/* Tab Navigation Styling */
+.tab-nav {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 16px;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+    border-bottom: 3px solid #3498db;
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+#create-auction-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+/* Delete Button Styling */
+.delete-btn {
+    background-color: #e74c3c; /* Red */
+}
+.delete-btn:hover {
+    background-color: #c0392b; /* Darker Red */
+}
+
+/* --- Header Styling --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 30px;
+}
+.header h1 {
+    margin: 0;
+}
+.nav-links a {
+    margin-left: 15px;
+    font-weight: 500;
+}
+.link-button {
+    background: none;
+    border: none;
+    color: #3498db;
+    cursor: pointer;
+    font-size: 1em;
+    padding: 0;
+    margin-left: 15px;
+    font-family: inherit;
+    font-weight: 500;
+}
+.link-button:hover {
+    text-decoration: underline;
+}
+
+/* --- User-Facing Auction List Styling --- */
+#auction-list-user {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.auction-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+.auction-card:hover {
+    transform: translateY(-5px);
+}
+
+.auction-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.auction-card-content {
+    padding: 15px;
+}
+
+.auction-card h3 {
+    margin: 0 0 10px 0;
+}
+
+.auction-card-details {
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+    font-size: 0.9em;
+}
+
+.auction-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: white;
+    font-size: 0.8em;
+}
+
+.status-waiting { background-color: #f39c12; } /* Orange */
+.status-open { background-color: #2ecc71; } /* Green */
+.status-ended { background-color: #95a5a6; } /* Gray */
+
+.auction-card-timer {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #c0392b;
+}
+
+/* --- General UX/UI Improvements --- */
+
+body {
+    /* A slightly softer background color */
+    background-color: #f4f7f9;
+}
+
+/* --- Improved Header --- */
+.header {
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 40px; /* More space below the header */
+}
+.header h1 {
+    font-size: 1.5em; /* A slightly smaller, cleaner H1 */
+}
+
+/* --- Profile Page Enhancements --- */
+.profile-info strong {
+    color: #555; /* Soften the bold text color */
+}
+.profile-info p:last-child {
+    border-bottom: none;
+}
+.profile-info span {
+    font-weight: 500;
+}
+
+/* Make links in the header more prominent */
+.nav-links a, .nav-links .link-button {
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links .link-button:hover {
+    color: #2980b9;
+    text-decoration: none;
+}
+
+/* --- Auction Room Page Styling --- */
+.auction-room-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.auction-item-details img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.price-box, .timer-box {
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.price-box {
+    background-color: #ecf0f1;
+}
+.timer-box {
+    background-color: #fadbd8;
+    color: #c0392b;
+}
+
+.price-box span, .timer-box span {
+    display: block;
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+.price-box strong, .timer-box strong {
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+#place-bid-btn:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+#bid-history-list ul {
+    list-style: none;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+#bid-history-list li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+#bid-history-list li:last-child {
+    border-bottom: none;
+}
+#bid-history-list .bid-note {
+    display: block;
+    font-size: 0.8em;
+    color: #7f8c8d;
+    margin-left: 10px;
+}
+
+/* --- Final Auction Room Styles --- */
+.wallet-info {
+    text-align: center;
+    font-size: 1.1em;
+    padding: 10px;
+    background-color: #eafaf1;
+    color: #1abc9c;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+.wallet-info strong {
+    font-size: 1.2em;
+}
+
+#bid-form small {
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    color: #7f8c8d;
+}
+
+

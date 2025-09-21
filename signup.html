@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Create Your Account</h1>
+<form id="signup-form">
+<input type="text" id="full-name" placeholder="Full Name" autocomplete="name" required><br>
+<input type="text" id="phone" placeholder="Phone Number" autocomplete="tel" required><br>
+<input type="number" id="age" placeholder="Age" autocomplete="off" required><br>
+<input type="email" id="email" placeholder="Email" autocomplete="email" required><br>
+<input type="password" id="password" placeholder="Password" autocomplete="new-password" required><br>
+<button type="submit">Sign Up</button>
+<div class="loading-spinner" id="signup-spinner">
+    <div class="spinner"></div>
+    <p>Creating account...</p>
+</div>
+</form>
+<div id="debug-info" style="margin-top: 20px; font-size: 12px; color: #666;"></div>
+<p>Already have an account? <a href="login.html">Login here</a></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

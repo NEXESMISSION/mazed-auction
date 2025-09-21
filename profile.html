@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>My Profile</h1>
+        <div class="nav-links">
+            <a href="index.html">Live Auctions</a>
+            <button id="logout-button" class="link-button">Logout</button>
+        </div>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Full Name:</strong> <span id="user-name">Loading...</span></p>
+        <p><strong>Email:</strong> <span id="user-email">Loading...</span></p>
+        <p><strong>Phone:</strong> <span id="user-phone">Loading...</span></p>
+        <p><strong>Age:</strong> <span id="user-age">Loading...</span></p>
+        <p><strong>Virtual Funds:</strong> <span id="user-funds">Loading...</span> TND</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

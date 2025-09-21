@@ -1,0 +1,75 @@
+<!-- auction.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auction Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1 id="auction-title-header">Loading Auction...</h1>
+        <div class="nav-links">
+            <a href="index.html">All Auctions</a>
+            <a href="profile.html">My Profile</a>
+            <button id="logout-button" class="link-button">Logout</button>
+        </div>
+    </div>
+
+    <div class="auction-room-container">
+        <!-- Left Side: Item Details -->
+        <div class="auction-item-details">
+            <img id="auction-image" src="https://via.placeholder.com/600x400.png?text=Loading..." alt="Auction Item">
+        </div>
+
+        <!-- Right Side: Bidding Interface -->
+        <div class="bidding-interface">
+            <h2 id="auction-title">Loading...</h2>
+            
+            <div class="price-box">
+                <span>Current Price</span>
+                <strong id="current-price">0 TND</strong>
+            </div>
+
+            <div class="timer-box">
+                <span>Time Remaining</span>
+                <strong id="time-remaining">--:--:--</strong>
+            </div>
+            
+            <!-- NEW: User Wallet Info -->
+            <div class="wallet-info">
+                Your Virtual Funds: <strong id="user-virtual-funds">Loading...</strong> TND
+            </div>
+
+            <div class="bidding-form-container">
+                <!-- NEW: Message for users without access -->
+                <div id="no-access-message" style="display: none; text-align: center; padding: 20px; background-color: #fbeee6; color: #c0392b; border-radius: 5px; margin-bottom: 15px;">
+                    You have not been granted access to participate in this auction.
+                </div>
+                
+                <form id="bid-form">
+                    <label for="bid-amount">Your Bid (TND):</label>
+                    <input type="number" id="bid-amount" required>
+                    <small>Next valid bid is at least <strong id="next-valid-bid">...</strong> TND</small>
+                    
+                    <label for="bid-note" style="margin-top: 15px;">Your Note (Optional):</label>
+                    <input type="text" id="bid-note" placeholder="Enter a short note for the admin">
+
+                    <button id="place-bid-btn" type="submit" disabled>Place Bid</button>
+                </form>
+            </div>
+            
+            <hr>
+
+            <h3>Bid History</h3>
+            <div id="bid-history-list">
+                <p>Loading bid history...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
